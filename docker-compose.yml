@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: ./server
+    image: gym-portal-server
+    container_name: gym-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./server/.env 
+
+  frontend:
+    build:
+      context: ./client
+    image: gym-portal-client
+    container_name: gym-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
